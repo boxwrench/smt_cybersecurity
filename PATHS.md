@@ -17,6 +17,7 @@ cybersecurity/
 ├── SMT_Cybersecurity/
 │   ├── README.md
 │   ├── requirements.txt
+│   ├── DATA_PROVENANCE.md
 │   ├── data/{raw,processed,samples}/
 │   ├── domain_knowledge/
 │   ├── docs/
