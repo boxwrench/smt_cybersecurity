@@ -32,6 +32,15 @@ for _, a in df.iterrows():
     hit = sorted(set(points) & P1_TAGS)
     if not hit:
         continue
+    expected_ids = []
+    if attack_id in (3, 21, 30, 33, 36):
+        expected_ids.append("INV-P1-001")
+    if attack_id in (2, 35):
+        expected_ids.append("INV-P1-002")
+    if attack_id in (1, 21):
+        expected_ids.append("INV-P1-003")
+    expected_invariant_ids = ";".join(expected_ids)
+
     rows.append(
         {
             "scenario_id": f"P1-ATK-{attack_id:02d}",
@@ -39,7 +48,7 @@ for _, a in df.iterrows():
             "process_stage": "P1",
             "attack_description": str(a["Attack"]).strip(),
             "affected_tags": ";".join(hit),
-            "expected_invariant_ids": "",
+            "expected_invariant_ids": expected_invariant_ids,
             "earliest_expected_trigger": "UNVERIFIED - needs confirmation from Keith",
             "physical_consequence": str(
                 a["Expected Impact or attacker intent"]

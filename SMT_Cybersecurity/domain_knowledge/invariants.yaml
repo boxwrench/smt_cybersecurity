@@ -1,3 +1,207 @@
 schema_version: 1
-last_updated: 2026-07-03
-rules: []
+last_updated: "2026-07-03"
+rules:
+  - id: INV-P1-001
+    title: "LIT101 level plausible range"
+    process_stage: "P1"
+    rule_family: "hard limits"
+    status: "draft"
+    owner: "Keith"
+    reviewed_by: null
+    reviewed_date: null
+    statement: "Raw water tank level (LIT101) must stay within its plausible empirical band."
+    rationale: "The level sensor LIT101 measures raw water tank level. Normal operation showed level ranging between 120.6 and 1000.0 mm. Values outside this band indicate sensor malfunction, calibration drift, or spoofing."
+    inputs:
+      - tag_id: LIT101
+        role: "Raw water tank level sensor"
+        units: "mm [source: references/Adepu_Dataset_Support_Research_Design_Secure_Water_Treatment_Systems.pdf p.8]"
+    relationship:
+      type: "range"
+      expression: "120.6 <= LIT101 <= 1000.0"
+    applicability:
+      valid_modes:
+        - "Steady operation"
+      excluded_modes: []
+      prerequisites: []
+      data_quality_requirements: []
+    timing:
+      evaluation_window: "1s"
+      required_persistence: "1s"
+      reset_condition: "Immediate"
+    threshold:
+      method: "calibrated"
+      value: "[derived: scripts/p1_tag_facts.py]"
+      units: "mm"
+      basis: "Empirical range observed in Normal_v0 dataset. This is an empirical observation, not an engineered safety limit."
+    interpretation:
+      possible_faults:
+        - "LIT101 sensor calibration drift"
+        - "LIT101 sensor connection failure"
+      legitimate_alternatives:
+        - "Manual cleaning or purging of the raw water tank"
+      attack_hypotheses:
+        - "Attacker spoofs LIT101 to a constant value to cause underflow or overflow"
+        - "Attacker manipulates LIT101 to force unsafe operation"
+      physical_consequence: "Potential tank underflow/pump damage or tank overflow"
+      severity: "medium"
+      estimated_response_margin: "UNVERIFIED - needs confirmation from Keith"
+      attribution_limit: "A violation alone does not establish malicious intent."
+    operator_output:
+      alert_message: "LIT101 level sensor reading is outside the empirical normal band"
+      priority: "medium"
+      recommended_checks:
+        - "Verify physical level of raw water tank T101"
+        - "Inspect LIT101 sensor calibration and connection"
+    validation:
+      normal_case_ids: []
+      transition_case_ids: []
+      abnormal_or_attack_case_ids:
+        - "P1-ATK-03"
+        - "P1-ATK-21"
+        - "P1-ATK-30"
+        - "P1-ATK-33"
+        - "P1-ATK-36"
+      earliest_observed_trigger: null
+      observed_false_alerts: null
+      result: "not_tested"
+    provenance:
+      sources:
+        - "references/Adepu_Dataset_Support_Research_Design_Secure_Water_Treatment_Systems.pdf p.5/8"
+        - "scripts/p1_tag_facts.py"
+      notes: null
+
+  - id: INV-P1-002
+    title: "Raw water pumps mutual exclusion"
+    process_stage: "P1"
+    rule_family: "state and interlock rules"
+    status: "draft"
+    owner: "Keith"
+    reviewed_by: null
+    reviewed_date: null
+    statement: "P101 and P102 must not run simultaneously."
+    rationale: "P101 and P102 are raw water transfer pumps sharing a common discharge path. Running both simultaneously could cause a pipe burst."
+    inputs:
+      - tag_id: P101
+        role: "Raw water transfer pump 1"
+        units: "state code"
+      - tag_id: P102
+        role: "Raw water transfer pump 2 (backup)"
+        units: "state code"
+    relationship:
+      type: "state_logic"
+      expression: "not (P101 == 2 and P102 == 2)"
+    applicability:
+      valid_modes:
+        - "Steady operation"
+      excluded_modes: []
+      prerequisites: []
+      data_quality_requirements: []
+    timing:
+      evaluation_window: "1s"
+      required_persistence: "1s"
+      reset_condition: "Immediate"
+    threshold:
+      method: "documentation"
+      value: null
+      units: null
+      basis: "UNVERIFIED — needs confirmation from Keith"
+    interpretation:
+      possible_faults:
+        - "PLC logic error"
+        - "Contactor stuck in ON state for both pumps"
+      legitimate_alternatives:
+        - "Short transitional period during pump failover testing (if manually commanded)"
+      attack_hypotheses:
+        - "Attacker commands both pumps ON to cause pipe burst (P1-ATK-02)"
+      physical_consequence: "Pipe burst due to overpressure on the shared discharge line"
+      severity: "high"
+      estimated_response_margin: "UNVERIFIED - needs confirmation from Keith"
+      attribution_limit: "A violation alone does not establish malicious intent."
+    operator_output:
+      alert_message: "Both raw water transfer pumps P101 and P102 are running simultaneously"
+      priority: "high"
+      recommended_checks:
+        - "Immediately stop one of the pumps"
+        - "Verify line pressure at discharge"
+    validation:
+      normal_case_ids: []
+      transition_case_ids: []
+      abnormal_or_attack_case_ids:
+        - "P1-ATK-02"
+        - "P1-ATK-35"
+      earliest_observed_trigger: null
+      observed_false_alerts: null
+      result: "not_tested"
+    provenance:
+      sources:
+        - "references/Adepu_Dataset_Support_Research_Design_Secure_Water_Treatment_Systems.pdf p.9 Table 2"
+        - "data/raw/List_of_attacks_Final.csv attack #2"
+      notes: null
+
+  - id: INV-P1-003
+    title: "MV101 closed flow consistency"
+    process_stage: "P1"
+    rule_family: "redundancy and cross-sensor consistency"
+    status: "draft"
+    owner: "Keith"
+    reviewed_by: null
+    reviewed_date: null
+    statement: "When MV101 is closed, the measured inflow FIT101 must be approximately 0."
+    rationale: "MV101 is the motorized inlet valve gating raw water inflow to T101. If the valve is closed, there should be no flow measured by FIT101."
+    inputs:
+      - tag_id: MV101
+        role: "Raw water inlet motorized valve"
+        units: "state code"
+      - tag_id: FIT101
+        role: "Raw water inlet flow meter"
+        units: "UNVERIFIED - needs confirmation from Keith"
+    relationship:
+      type: "correlation"
+      expression: "MV101 == 1 => FIT101 <= 0.05"
+    applicability:
+      valid_modes:
+        - "Steady operation"
+      excluded_modes: []
+      prerequisites: []
+      data_quality_requirements: []
+    timing:
+      evaluation_window: "1s"
+      required_persistence: "5s"
+      reset_condition: "Immediate"
+    threshold:
+      method: "calibrated"
+      value: "[derived: correlation with FIT101 in Normal_v0]"
+      units: "UNVERIFIED - needs confirmation from Keith"
+      basis: "Empirical baseline: normal flow is 0.0 when MV101 is closed (MV101 == 1)"
+    interpretation:
+      possible_faults:
+        - "MV101 mechanical failure (stuck open or passing)"
+        - "FIT101 sensor calibration drift or bias"
+      legitimate_alternatives:
+        - "Transient flow immediately after valve closure command"
+      attack_hypotheses:
+        - "Attacker manipulates MV101 or spoofs FIT101 to hide unauthorized flow"
+      physical_consequence: "Potential tank overflow or inaccurate billing/accounting of raw water"
+      severity: "medium"
+      estimated_response_margin: "UNVERIFIED - needs confirmation from Keith"
+      attribution_limit: "A violation alone does not establish malicious intent."
+    operator_output:
+      alert_message: "Positive flow detected by FIT101 while MV101 is closed"
+      priority: "medium"
+      recommended_checks:
+        - "Verify physical valve position of MV101"
+        - "Check FIT101 flow meter for zero-point error"
+    validation:
+      normal_case_ids: []
+      transition_case_ids: []
+      abnormal_or_attack_case_ids:
+        - "P1-ATK-01"
+        - "P1-ATK-21"
+      earliest_observed_trigger: null
+      observed_false_alerts: null
+      result: "not_tested"
+    provenance:
+      sources:
+        - "references/Adepu_Dataset_Support_Research_Design_Secure_Water_Treatment_Systems.pdf p.9 Table 2"
+        - "data/raw/List_of_attacks_Final.csv attack #1"
+      notes: null

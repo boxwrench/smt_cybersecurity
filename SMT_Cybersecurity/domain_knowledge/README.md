@@ -100,3 +100,15 @@ A rule is not `validated` until it has:
 - Separate unsafe behavior, anomalous behavior, equipment failure, and malicious attribution.
 - Prefer a smaller reviewed rule set over a large untested catalog.
 - Treat intervention time and operator workload as part of rule quality.
+
+## Tag state representation
+
+The raw SWaT dataset logs discrete states for motorized valves and pumps using the PLC's internal numerical codes. Academic papers and models often pre-process these into simplified binary variables (`0` or `1`). For rules defined in this workspace, we refer directly to the **raw values**:
+
+| Equipment Type | Raw Value | Meaning |
+|---|---|---|
+| **Motorized Valves (MV)** | `1` | CLOSED |
+| | `2` | OPEN |
+| | `0` | TRANSITIONING (between states) |
+| **Pumps (P)** | `1` | OFF |
+| | `2` | ON |
