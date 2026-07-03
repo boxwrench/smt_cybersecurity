@@ -17,6 +17,8 @@ This project contains Secure Water Treatment (SWaT) source data, timestamp and a
 | `docs/` | Comparative review, paper plan, and SWaT notes. |
 | `archive/working_copies/` | Duplicate or intermediate source copies retained for provenance. |
 
+Data acquisition, licence status, and file checksums are recorded in [`DATA_PROVENANCE.md`](DATA_PROVENANCE.md). Data files are excluded from the public git repository.
+
 ## Processing flow
 
 ```text
