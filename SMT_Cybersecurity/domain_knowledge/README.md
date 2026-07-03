@@ -65,6 +65,18 @@ Use one of these values:
 - `validated` — evidence, limitations, threshold basis, and expected behavior are documented well enough for project use.
 - `retired` — retained for history but no longer recommended.
 
+### Promotion mechanics
+
+Status promotions happen through pull requests, never direct pushes:
+
+- A rule enters `invariants.yaml` as `draft` on a branch.
+- Promotion `draft` → `reviewed` requires a PR approved by at least one ML
+  researcher and Keith. In the PR's final revision, set `status: reviewed`,
+  fill `reviewed_by` (approver names) and `reviewed_date`, and record the PR
+  number in `provenance.notes`. Merge is the promotion event.
+- `tested` and `validated` additionally require the named validation-case
+  evidence from the definition of done, reviewed the same way.
+
 ## Definition of done for a rule
 
 A rule is not `validated` until it has:
