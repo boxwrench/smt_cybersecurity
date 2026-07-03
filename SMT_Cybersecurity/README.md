@@ -62,3 +62,4 @@ The domain-expert roadmap and working templates are in [`domain_knowledge/`](dom
 - `archive/working_copies/swat_sample.csv` is byte-identical to `data/samples/swat_sample.csv`.
 - The archived attack and attack-list CSVs came from the former Python working folder and differ from the canonical raw copies; they were retained rather than silently discarded.
 - Some local and Colab EDA notebooks are byte-identical. Both paths are retained because they document the former platform-specific layout.
+- `archive/working_copies/debugging.py` is a former alternate labeler that wrote the same output as `scripts/join_SWaT_List_of_attacks.py` with different merge logic; the join script is canonical. Label agreement between the shipped and derived label columns is reported in `docs/label_consistency_report.md`.
