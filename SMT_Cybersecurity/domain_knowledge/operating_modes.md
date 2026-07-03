@@ -22,8 +22,8 @@ These are draft classification categories, not verified SWaT operating states. C
 
 ## P1 empirical observations (draft)
 
-- Steady operation (P1): during the bulk of Normal_v0, LIT101 stays within the observed band 120.6–1000.0 mm and FIT101 within 0.000–2.745 m³/h (empirical, not engineering limits). [derived: inline analysis of data/raw/SWaT_Dataset_Normal_v0.csv, first-N-hours summary recorded in the Task 8 execution log; reproduce with scripts/p1_tag_facts.py for full-file values]
-- Startup (P1): behavior of the first hours of Normal_v0 compared to the full file: the minimum and maximum LIT101 level (120.6 mm to 1000.0 mm) and FIT101 flow (0.000 to 2.691 m³/h) are already fully spanned within the first hour of normal operation. Whether this constitutes a plant startup period: UNVERIFIED — needs confirmation from Keith.
+- Steady operation (P1): during the bulk of Normal_v0, LIT101 stays within the observed band 120.6–1000.0 mm and FIT101 within 0.000–2.745 (units UNVERIFIED — needs confirmation from Keith); empirical values, not engineering limits. [derived: scripts/p1_tag_facts.py]
+- Startup (P1): LIT101 spans its full observed range (120.6–1000.0 mm) within the first hour of Normal_v0; FIT101 does not (first-hour max 2.680 vs full-file max 2.745). [derived: first-N-hours analysis of data/raw/SWaT_Dataset_Normal_v0.csv; reproduce with the Task 8 snippet from the prior plan] Whether this constitutes a plant startup period: UNVERIFIED — needs confirmation from Keith.
 - Manual operation, maintenance, communications loss: not identifiable from the process data columns available; recorded as GAP-005 in `assumptions_and_gaps.md` (candidate accepted limitation).
 
 _Status: draft. Reviewed by: (pending Keith)._
