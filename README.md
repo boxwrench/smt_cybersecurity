@@ -21,6 +21,23 @@ This folder contains current utility-cybersecurity reports, reusable industrial-
 
 See [PATHS.md](PATHS.md) for the complete folder map and old-to-new path changes.
 
+## What is not in this repository — and why
+
+This is the public face of a workspace whose primary dataset cannot be
+redistributed. Deliberately excluded from version control:
+
+| Excluded | Reason |
+|---|---|
+| `SMT_Cybersecurity/data/` (raw, processed, samples) | SWaT is distributed by iTrust (SUTD) on a request-only basis under a usage licence. Request access at the iTrust dataset portal; provenance and checksums of our local copies are recorded in [`SMT_Cybersecurity/DATA_PROVENANCE.md`](SMT_Cybersecurity/DATA_PROVENANCE.md). |
+| `SMT_Cybersecurity/notebooks/` | Saved notebook outputs embed SWaT data excerpts. |
+| `SMT_Cybersecurity/references/*.pdf` | Published third-party papers (copyright). Citations appear inline in the domain-knowledge artifacts. |
+| `SMT_Cybersecurity/docs/*.docx` | Unpublished team working documents. |
+| `archive/`, `SMT_Cybersecurity/archive/` | Non-canonical historical copies, some containing data. |
+
+Paths in project documentation may reference these local-only folders; that
+is expected. To reproduce the data pipeline you need your own licensed SWaT
+copy placed under `SMT_Cybersecurity/data/raw/` with matching checksums.
+
 ## Organization rules
 
 1. Keep only navigation files and current cross-project deliverables at the root.
