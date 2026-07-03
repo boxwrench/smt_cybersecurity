@@ -14,6 +14,7 @@ cybersecurity/
 ├── industrial_datasets/
 │   ├── README.md
 │   └── <dataset profile>.md
+├── tools/                # repo-level integrity tooling (CI + pre-push)
 ├── SMT_Cybersecurity/
 │   ├── README.md
 │   ├── requirements.txt

@@ -46,6 +46,7 @@ copy placed under `SMT_Cybersecurity/data/raw/` with matching checksums.
 4. Move superseded but potentially useful material to `archive/`; do not use archived copies as the source of truth.
 5. Do not retain generated caches such as `__pycache__` in active folders.
 6. When moving a canonical file, update `PATHS.md` and any executable path references in the same change.
+7. After cloning, run `git config core.hooksPath .githooks` so the pre-push integrity check is active; CI runs the same check on every push and PR.
 
 ## License
 
