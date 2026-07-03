@@ -1,0 +1,24 @@
+# ============================================================
+# PUBLIC REPO — DATA EXCLUSION FENCE
+# SWaT data is licensed by iTrust/SUTD (request-only; see
+# industrial_datasets/SWaT.md). It must NEVER be committed.
+# ============================================================
+SMT_Cybersecurity/data/
+SMT_Cybersecurity/archive/
+SMT_Cybersecurity/notebooks/
+SMT_Cybersecurity/references/*.pdf
+archive/
+
+# Unpublished team documents (paper plan, colleague review, notes)
+SMT_Cybersecurity/docs/*.docx
+
+# Notebooks embed SWaT data in saved outputs — excluded everywhere
+*.ipynb
+
+# Environments and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Internal agent plans
+docs/superpowers/

@@ -1,0 +1,64 @@
+# Template only. Do not treat this record as a SWaT rule or evaluation input.
+id: TEMPLATE-DO-NOT-EVALUATE
+title: null
+process_stage: null
+rule_family: null
+status: draft
+owner: null
+reviewed_by: null
+reviewed_date: null
+
+statement: null
+rationale: null
+
+inputs:
+  - tag_id: null
+    role: null
+    units: null
+
+relationship:
+  type: null  # equation, range, state_logic, sequence, rate, or correlation
+  expression: null
+
+applicability:
+  valid_modes: []
+  excluded_modes: []
+  prerequisites: []
+  data_quality_requirements: []
+
+timing:
+  evaluation_window: null
+  required_persistence: null
+  reset_condition: null
+
+threshold:
+  method: null  # engineering_limit, documentation, calibrated, or hybrid
+  value: null
+  units: null
+  basis: null
+
+interpretation:
+  possible_faults: []
+  legitimate_alternatives: []
+  attack_hypotheses: []
+  physical_consequence: null
+  severity: null
+  estimated_response_margin: null
+  attribution_limit: A violation alone does not establish malicious intent.
+
+operator_output:
+  alert_message: null
+  priority: null
+  recommended_checks: []
+
+validation:
+  normal_case_ids: []
+  transition_case_ids: []
+  abnormal_or_attack_case_ids: []
+  earliest_observed_trigger: null
+  observed_false_alerts: null
+  result: not_tested
+
+provenance:
+  sources: []
+  notes: null
