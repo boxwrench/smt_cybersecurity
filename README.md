@@ -29,3 +29,10 @@ See [PATHS.md](PATHS.md) for the complete folder map and old-to-new path changes
 4. Move superseded but potentially useful material to `archive/`; do not use archived copies as the source of truth.
 5. Do not retain generated caches such as `__pycache__` in active folders.
 6. When moving a canonical file, update `PATHS.md` and any executable path references in the same change.
+
+## License
+
+Code is MIT-licensed ([LICENSE](LICENSE)); documentation and domain-knowledge
+artifacts are CC BY 4.0 ([LICENSE-docs.md](LICENSE-docs.md)). The SWaT dataset
+is not part of this repository and is governed solely by the iTrust usage
+licence.
