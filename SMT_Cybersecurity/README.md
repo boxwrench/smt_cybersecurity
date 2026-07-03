@@ -35,7 +35,12 @@ both fixed files
   -> data/processed/SWaT_Dataset_Labeled.csv
 ```
 
-The scripts require Python 3 and the dependency listed in `requirements.txt` (`pandas`). Install it in your chosen environment before running the workflow.
+The scripts require Python 3 and the pinned dependency in `requirements.txt`. Set up once:
+
+    python3 -m venv SMT_Cybersecurity/.venv
+    SMT_Cybersecurity/.venv/bin/pip install -r SMT_Cybersecurity/requirements.txt
+
+Run all project scripts with `SMT_Cybersecurity/.venv/bin/python`.
 
 Run scripts from any working directory, for example:
 
